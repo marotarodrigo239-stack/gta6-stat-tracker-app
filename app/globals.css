@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 328 100% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 189 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 328 100% 54%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+.gta-gradient {
+  background: radial-gradient(ellipse at top, rgba(255, 0, 128, 0.25) 0%, transparent 50%),
+              radial-gradient(ellipse at bottom, rgba(0, 212, 255, 0.2) 0%, transparent 50%),
+              #09090b;
+}
+
+.neon-text {
+  text-shadow: 0 0 10px rgba(255, 0, 128, 0.8), 0 0 20px rgba(255, 0, 128, 0.5);
+}
+
+.neon-text-cyan {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.8), 0 0 20px rgba(0, 212, 255, 0.5);
+}
+
+.gta-border {
+  border: 1px solid rgba(255, 0, 128, 0.3);
+  box-shadow: 0 0 20px rgba(255, 0, 128, 0.1), inset 0 0 20px rgba(255, 0, 128, 0.05);
+}
+
+.gta-border-cyan {
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.1), inset 0 0 20px rgba(0, 212, 255, 0.05);
+}
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+
+/* ---------- Page transitions ---------- */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.page-enter { animation: page-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* ---------- Scroll reveals (driven by components/animate.jsx) ---------- */
+.reveal {
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-up { transform: translateY(28px); }
+.reveal-down { transform: translateY(-28px); }
+.reveal-left { transform: translateX(-32px); }
+.reveal-right { transform: translateX(32px); }
+.reveal-zoom { transform: scale(0.94); }
+.reveal-none { transform: none; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Scroll progress bar ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: 60;
+  background: linear-gradient(90deg, #ff0080, #00d4ff);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+@keyframes progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* ---------- Ambient hero glows ---------- */
+@keyframes float-slow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, -24px, 0) scale(1.08); }
+}
+.hero-glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.3;
+  pointer-events: none;
+  animation: float-slow 9s ease-in-out infinite;
+}
+.hero-glow-pink { background: #ff0080; }
+.hero-glow-cyan { background: #00d4ff; animation-delay: -4.5s; }
+
+/* ---------- Hover lift for cards ---------- */
+.card-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s, border-color 0.35s;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px -12px rgba(255, 0, 128, 0.35);
+}
+
+/* ---------- Native CSS scroll-driven enhancements ---------- */
+@supports (animation-timeline: view()) {
+  /* Hero content drifts up and fades as it scrolls out of view */
+  .scroll-fade-out {
+    animation: scroll-fade-out linear both;
+    animation-timeline: view();
+    animation-range: exit -10% exit 70%;
+  }
+}
+@keyframes scroll-fade-out {
+  to { opacity: 0; transform: translateY(-40px) scale(0.98); }
+}
+
+/* ---------- Reduced motion: disable everything ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .hero-glow, .scroll-progress, .scroll-fade-out { animation: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .card-lift, .card-lift:hover { transform: none; transition: none; }
+}

@@ -1,0 +1,17 @@
+# Optional docker-compose for local dev (MongoDB only)
+# Usage:
+#   docker compose up -d
+#   -> MongoDB available at mongodb://localhost:27017
+version: '3.8'
+services:
+  mongodb:
+    image: mongo:7
+    container_name: gta6-mongo
+    ports:
+      - '27017:27017'
+    volumes:
+      - gta6_mongo_data:/data/db
+    restart: unless-stopped
+
+volumes:
+  gta6_mongo_data:
